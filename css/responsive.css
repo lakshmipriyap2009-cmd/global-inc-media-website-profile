@@ -82,14 +82,39 @@
     display: none;
   }
 
-  /* Dark scrim behind the drawer */
+  /* ROOT CAUSE — .nav lives *inside* .header in the markup. .header has
+     `position: fixed` plus an explicit `z-index`, which per the CSS
+     stacking spec makes .header its own stacking context — independent
+     of its `backdrop-filter`, which would trigger the same rule anyway.
+     Every descendant's z-index, including .nav's 950, is then only ever
+     compared *inside* that local context. From the page's real top-level
+     order, the whole header — with the drawer trapped inside it — is a
+     single composited layer sitting at whatever z-index .header has. A
+     scrim placed as a *sibling* of .header will always paint over that
+     entire composited layer, drawer included, the instant the scrim's
+     z-index is higher than .header's — which is exactly what was
+     happening here (scrim 940 > header 900). That's the blurred /
+     transparent / faded drawer bug.
+
+     Verified empirically: elementFromPoint() at the "Home" link's exact
+     screen coordinates was returning `body.nav-open` (the scrim's host
+     element), not the link — confirming the scrim was the topmost
+     paint at that pixel.
+
+     Fix: since .nav can't escape .header's stacking context without
+     restructuring the header's HTML (which would break the desktop
+     inline layout), keep the scrim's z-index *below* .header's instead
+     of above it. The composited header+drawer layer then naturally
+     paints above the scrim as a whole, and .nav's own z-index:950 still
+     correctly keeps it above .header's other children (logo, actions)
+     within that local context. */
   body.nav-open::before {
     content: "";
     position: fixed;
     inset: 0;
     background: rgba(15, 23, 42, 0.55);
     backdrop-filter: blur(3px);
-    z-index: 940; /* below the drawer (950), above the header (900) */
+    z-index: 890; /* below .header (900), which is what actually needs to win here */
   }
 
   body.nav-open {

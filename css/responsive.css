@@ -1,0 +1,354 @@
+/* ==========================================================================
+   GLOBAL INC MEDIA SOLUTIONS — Responsive Styles
+   Breakpoints: 1100px (laptop) / 992px (tablet-landscape)
+                768px (tablet-portrait) / 560px (mobile)
+   ========================================================================== */
+
+/* ---------- LAPTOP (≤1100px) ---------- */
+@media (max-width: 1100px) {
+  .nav__link {
+    padding: 0.5rem 0.55rem;
+    font-size: 0.88rem;
+  }
+
+  .header__cta {
+    display: none; /* keep the navbar uncluttered on smaller laptops */
+  }
+
+  .grid--4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero__inner {
+    gap: 2.4rem;
+  }
+
+  .hero__stats {
+    gap: 1.6rem;
+  }
+}
+
+/* ---------- TABLET LANDSCAPE (≤992px) ---------- */
+@media (max-width: 992px) {
+  /* Mobile navigation drawer */
+  .hamburger {
+    display: flex;
+  }
+
+  .nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: min(78%, 340px);
+    background: var(--surface);
+    box-shadow: -20px 0 60px rgba(0, 0, 0, 0.25);
+    padding: calc(var(--header-h) + 1.5rem) 1.8rem 2rem;
+    transform: translateX(105%);
+    transition: transform 0.45s var(--ease);
+    z-index: 950; /* above .header (900) so the open drawer is never clipped behind it */
+    overflow-y: auto;
+  }
+
+  .nav.open {
+    transform: translateX(0);
+  }
+
+  .nav__list {
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  /* The drawer itself is a light surface (unlike the permanently-dark
+     desktop header bar), so its links need dark text — override the
+     light-on-navy color the base .nav__link rule uses for the header. */
+  .nav__link {
+    font-size: 1.05rem;
+    padding: 0.8rem 0.6rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .nav__link:hover {
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .nav__link.active {
+    color: var(--accent);
+  }
+
+  .nav__link::after {
+    display: none;
+  }
+
+  /* Dark scrim behind the drawer */
+  body.nav-open::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px);
+    z-index: 940; /* below the drawer (950), above the header (900) */
+  }
+
+  body.nav-open {
+    overflow: hidden;
+  }
+
+  /* Hero stacks */
+  .hero__inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero__lead {
+    margin-inline: auto;
+  }
+
+  .hero__cta {
+    justify-content: center;
+  }
+
+  .hero__stats {
+    grid-template-columns: repeat(4, auto);
+    justify-content: center;
+  }
+
+  .hero__media {
+    max-width: 560px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .hero__float--2 {
+    left: 0;
+  }
+
+  /* Split sections stack */
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  .split__badge {
+    right: 12px;
+  }
+
+  .grid--3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .portfolio-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .masonry {
+    columns: 2 260px;
+  }
+
+  /* Blog & contact layouts stack */
+  .blog-layout,
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- TABLET PORTRAIT (≤768px) ---------- */
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: 80px;
+  }
+
+  .section {
+    padding: 3.5rem 0;
+  }
+
+  .grid--2,
+  .grid--3 {
+    grid-template-columns: 1fr;
+  }
+
+  .grid--4 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.1rem;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-bottom: 5.5rem;
+  }
+
+  .hero__stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.4rem 2.4rem;
+  }
+
+  .hero__scroll {
+    display: none;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .blog-list {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-banner__inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .founder-quote {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .founder-quote__avatar {
+    margin: 0 auto;
+  }
+
+  .service-row {
+    grid-template-columns: 1fr;
+  }
+
+  /* On stacked layout, image always first */
+  .service-row:nth-child(even) .service-row__media {
+    order: 0;
+  }
+
+  .job-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .testimonial {
+    padding: 1.8rem 1.4rem;
+  }
+
+  .map-embed iframe {
+    height: 320px;
+  }
+
+  .lightbox__nav {
+    width: 42px;
+    height: 42px;
+    font-size: 1.5rem;
+  }
+
+  .lightbox__nav--prev { left: 0.6rem; }
+  .lightbox__nav--next { right: 0.6rem; }
+}
+
+/* ---------- MOBILE (≤560px) ---------- */
+@media (max-width: 560px) {
+  .container {
+    width: min(100% - 1.8rem, var(--container));
+  }
+
+  .grid--4 {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .masonry {
+    columns: 1;
+  }
+
+  .hero__title {
+    font-size: 1.85rem;
+  }
+
+  .hero__float {
+    display: none;
+  }
+
+  .btn--lg {
+    padding: 0.9rem 1.8rem;
+    font-size: 0.95rem;
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .footer__bottom-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .email-btn {
+    width: 48px;
+    height: 48px;
+    right: 1.1rem;
+    bottom: 5rem; /* stacked above .back-to-top so the two never overlap */
+  }
+
+  .email-btn__tooltip {
+    display: none; /* tooltip hover doesn't apply on touch; keep it out of the way */
+  }
+
+  .back-to-top {
+    right: 1.1rem;
+    bottom: 1.1rem;
+  }
+
+  .search-popup__form {
+    flex-direction: column;
+  }
+
+  .modal__box {
+    padding: 1.8rem 1.4rem;
+  }
+
+  .cookie-banner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* ---------- SHORT LANDSCAPE PHONES ---------- */
+@media (max-height: 480px) and (orientation: landscape) {
+  .hero {
+    min-height: auto;
+    padding-top: calc(var(--header-h) + 2rem);
+  }
+
+  .nav {
+    padding-top: 4.5rem;
+  }
+}
+
+/* ---------- LARGE DESKTOP (≥1600px) ---------- */
+@media (min-width: 1600px) {
+  :root {
+    --container: 1320px;
+  }
+}
+
+/* ---------- TOUCH DEVICES: always-visible overlays (no hover to reveal them) ---------- */
+@media (hover: none), (pointer: coarse) {
+  .project-card__overlay,
+  .portfolio-item__info {
+    opacity: 1;
+    background: linear-gradient(180deg, transparent 55%, rgba(15, 23, 42, 0.85));
+  }
+
+  .project-card__overlay h3,
+  .project-card__overlay p {
+    transform: none;
+  }
+}
